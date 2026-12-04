@@ -38,6 +38,14 @@ export function buildTokens(themeId, art) {
 
 const ThemeContext = createContext(null);
 
+// Re-skins children with another theme (used by the theme preview) without equipping it.
+export function ThemeScope({ theme, children }) {
+  const ctx = useContext(ThemeContext);
+  const art = useMemo(() => getArtisticStyle(theme), [theme]);
+  const value = useMemo(() => ({ ...ctx, t: buildTokens(theme.id, art), art, tier: getThemeTier(theme) }), [ctx, theme, art]);
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}
+
 export function ThemeProvider({ children }) {
   const themeLibrary = useThemeLibrary();
   const { library, readiness } = themeLibrary;
