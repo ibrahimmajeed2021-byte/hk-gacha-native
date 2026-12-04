@@ -6,9 +6,9 @@ import { useThemes } from "../theme/ThemeProvider";
 
 // Segmented ring: the web's conic-gradient, drawn as SVG arcs.
 function Ring({ size, stroke, segments, children }) {
-  const { t } = useThemes();
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
+  const { t } = useThemes();
   return <View style={{ width: size, height: size, alignItems: "center", justifyContent: "center" }}>
     <Svg width={size} height={size} style={{ position: "absolute" }}>
       <G rotation={-90} origin={`${size / 2}, ${size / 2}`}>

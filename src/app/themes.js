@@ -3,7 +3,7 @@ import { buildArtKit } from "../theme/artKit";
 import { memo, useCallback, useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { Check, CheckCircle, ChevronLeft, ChevronRight, Crown, Eye, Gem, Lamp, Layers, Lock, Map as MapIcon, Palette, Sparkles, SlidersHorizontal } from "lucide-react-native";
+import { Check, CheckCircle, ChevronLeft, Crown, Eye, Gem, Layers, Lock, Map as MapIcon, Palette, Sparkles, SlidersHorizontal } from "lucide-react-native";
 import Screen from "../components/Screen";
 import ThemePreview, { DESIGN_ICONS } from "../components/ThemePreview";
 import { Select, SearchField, Segmented } from "../components/controls";

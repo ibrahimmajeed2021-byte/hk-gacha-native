@@ -137,13 +137,12 @@ function Atmosphere({ kit }) {
 
 // Scenery behind every screen: environment, game screenshots and Mythic atmosphere.
 export function Backdrop() {
-  const { art, kit, tier, artThemeId } = useThemes();
+  const { kit, tier, artThemeId } = useThemes();
   const { width, height } = useWindowDimensions();
   const environment = kit?.environment;
   const xml = useMemo(() => decodeSvg(environment), [environment]);
   const reviewed = useGameArt(artThemeId, tier);
   if (!kit || !environment || environment === "none") return null;
-  const background = art["--background"];
   // Web: tier 2 covers the page; Rare+ draws the scene at max(100%, 900px) wide from the top centre.
   const sceneWidth = Math.max(width, 900);
   const sceneHeight = xml ? sceneWidth / svgAspect(xml) : 0;

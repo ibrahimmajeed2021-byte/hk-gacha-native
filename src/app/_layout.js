@@ -10,6 +10,7 @@ import { AudioProvider } from "../audio/AudioProvider";
 import MusicPlayer from "../components/MusicPlayer";
 import { PackFeedbackMonitor } from "../components/PackFeedback";
 import { installNotifications } from "../audio/notifications";
+import { RateChangeNotice, RegionalUpdateCelebrations } from "../components/Notices";
 import GeoWelcome from "../components/GeoWelcome";
 
 installNotifications();
@@ -19,6 +20,8 @@ function Shell() {
   return <View style={{ flex: 1, backgroundColor: t.background }}>
     <StatusBar style="light" />
     <View style={{ flex: 1 }}><Slot /></View>
+    <RegionalUpdateCelebrations />
+    <RateChangeNotice />
     <MusicPlayer />
     <BottomNav />
     <GeoWelcome />

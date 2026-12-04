@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
-import { ArrowUp, CheckCircle, ChevronRight, LayoutGrid, Lock, Palette, SlidersHorizontal, Trophy, X } from "lucide-react-native";
+import { ArrowUp, CheckCircle, LayoutGrid, Lock, Palette, SlidersHorizontal, Trophy, X } from "lucide-react-native";
 import Screen from "../components/Screen";
 import AchievementGeoReward from "../components/AchievementGeoReward";
 import { Select, SearchField, Segmented } from "../components/controls";

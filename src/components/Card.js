@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { Animated, Easing, Pressable, View, useWindowDimensions } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { LockKeyhole } from "lucide-react-native";
-import { isCinematic, revealDuration } from "../web/Utils/revealCinematics.js";
+import { isCinematic } from "../web/Utils/revealCinematics.js";
 import CardArtwork from "./CardArtwork";
 import CardDetails from "./CardDetails";
 import { Txt } from "./ui";

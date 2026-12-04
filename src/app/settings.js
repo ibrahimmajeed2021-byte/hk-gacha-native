@@ -190,7 +190,7 @@ function SaveData() {
     <SaveMode mode="normal" Icon={Layers} title="Normal Mode" subtitle="Manage your timed-pack collection." stats={stats.normal} importing={importing} setImporting={setImporting} refresh={refresh} />
     <SaveMode mode="endless" Icon={InfinityIcon} title="Endless Mode" subtitle="Manage your unlimited-pack collection." stats={stats.endless} importing={importing} setImporting={setImporting} refresh={refresh} />
     <View style={{ flexDirection: "row", gap: 10, alignItems: "center" }}><ShieldCheck size={22} color={t.accent} />
-      <Txt secondary style={{ flex: 1, fontSize: 14 }}>Normal and Endless backups cannot be imported into each other's collections.</Txt></View>
+      <Txt secondary style={{ flex: 1, fontSize: 14 }}>Normal and Endless backups cannot be imported into each other&apos;s collections.</Txt></View>
   </Panel>;
 }
 
@@ -217,10 +217,6 @@ function SoftwareUpdate() {
     {releaseHistory.slice(0, limit).map((r) => <Disclosure key={r.version} title={"Version " + r.version} nested><Notes release={r} /></Disclosure>)}
     {limit < releaseHistory.length && <Button onPress={() => setLimit(limit + 10)}>Show more releases</Button>}
   </Panel>;
-}
-
-function Pending({ icon, title, text }) {
-  return <Panel><SectionHead icon={icon} title={title} /><Txt secondary>{text}</Txt></Panel>;
 }
 
 function About() {

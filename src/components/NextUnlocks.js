@@ -1,6 +1,6 @@
 import { memo, useMemo } from "react";
 import { View } from "react-native";
-import { ChevronRight, Coins, Lock, Palette, Trophy } from "lucide-react-native";
+import { Coins, Lock, Palette, Trophy } from "lucide-react-native";
 import { useThemes } from "../theme/ThemeProvider";
 import { ACHIEVEMENT_RARITIES } from "../web/Utils/achievements.js";
 import { getNextUnlocks } from "../web/Utils/nextUnlocks.js";
@@ -35,7 +35,7 @@ function GeoReward({ achievement, geo, compact }) {
         {reward.status !== "credited" && <Txt style={{ fontWeight: "800" }}>+{format(reward.amount)} Geo</Txt>}</Txt>
     </View>
     {reward.status !== "credited" && reward.bonusPercent > 0 &&
-      <Txt secondary style={{ fontSize: 13 }}>{format(reward.base)} base + {format(reward.bonusGeo)} Scholar's Wisdom{!compact ? " (" + reward.bonusPercent + "%)" : ""}</Txt>}
+      <Txt secondary style={{ fontSize: 13 }}>{format(reward.base)} base + {format(reward.bonusGeo)} Scholar’s Wisdom{!compact ? " (" + reward.bonusPercent + "%)" : ""}</Txt>}
   </View>;
 }
 

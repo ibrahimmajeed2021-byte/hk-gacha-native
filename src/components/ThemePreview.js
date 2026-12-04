@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Modal, Pressable, ScrollView, View } from "react-native";
 import { CheckCircle, Crown, Eye, Gem, Home, Lamp, Layers, Lock, Package, Palette, Settings, Sparkles, Trophy, X } from "lucide-react-native";
-import { Link, ProgressBar, Txt, Panel, headingStyle } from "./ui";
+import { Link, ProgressBar, Txt, headingStyle } from "./ui";
 import { ArtLayer, Backdrop, GameArt } from "./art";
 import { ThemeScope, useThemes } from "../theme/ThemeProvider";
 import { getThemeDesign, hasThemeDesign } from "../web/Themes/ThemeDesigns.js";
-import { getArtisticStyle, getThemeTier } from "../web/Themes/ArtisticTheme.js";
+import { getThemeTier } from "../web/Themes/ArtisticTheme.js";
 import { getThemeRarity } from "../web/Themes/ThemeRarity.js";
 import { REGIONAL_SCENES } from "../web/Themes/RegionalArtwork.js";
 import { getThemeGameBreakdown } from "../web/Utils/rewardPresentation.js";

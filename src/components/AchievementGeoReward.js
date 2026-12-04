@@ -18,6 +18,6 @@ export default function AchievementGeoReward({ achievement, geo, compact = false
       <Coins size={18} color={t.accent} />
       <Txt style={{ fontSize: 14 }}>{r.status === "credited" ? "Geo reward credited" : r.status === "pending" ? "Geo reward pending" : "Reward:"} {r.status !== "credited" && <Txt style={{ fontWeight: "800", fontSize: 14 }}>+{format(r.amount)} Geo</Txt>}</Txt>
     </View>
-    {r.status !== "credited" && r.bonusPercent > 0 && <Txt secondary style={{ fontSize: 12, lineHeight: 16 }}>{format(r.base)} base + {format(r.bonusGeo)} Scholar's Wisdom{!compact ? " (" + r.bonusPercent + "%)" : ""}</Txt>}
+    {r.status !== "credited" && r.bonusPercent > 0 && <Txt secondary style={{ fontSize: 12, lineHeight: 16 }}>{format(r.base)} base + {format(r.bonusGeo)} Scholar’s Wisdom{!compact ? " (" + r.bonusPercent + "%)" : ""}</Txt>}
   </View>;
 }

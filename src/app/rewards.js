@@ -2,7 +2,7 @@ import { View } from "react-native";
 import { ChevronRight, Palette, Trophy } from "lucide-react-native";
 import Screen from "../components/Screen";
 import NextUnlocks from "../components/NextUnlocks";
-import { Link, PageHeader, Panel, ProgressBar, Txt } from "../components/ui";
+import { Link, PageHeader, ProgressBar, Txt } from "../components/ui";
 import { useThemes } from "../theme/ThemeProvider";
 import useRewardAchievements from "../web/Hooks/useRewardAchievements.js";
 import { rewardSummary } from "../web/Utils/rewardPresentation.js";

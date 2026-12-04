@@ -1,7 +1,7 @@
 import { memo, useEffect, useMemo, useState } from "react";
 import { View } from "react-native";
 import { useLocalSearchParams } from "expo-router";
-import { BookOpen, ChevronRight, History, House, Infinity as InfinityIcon, Layers, LibraryBig, Trophy } from "lucide-react-native";
+import { BookOpen, History, House, Infinity as InfinityIcon, Layers, LibraryBig, Trophy } from "lucide-react-native";
 import Screen from "../components/Screen";
 import { Button, Disclosure, H2, Link, PageHeader, Panel, Txt } from "../components/ui";
 import CollectionRing from "../components/CollectionRing";
