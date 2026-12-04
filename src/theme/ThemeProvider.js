@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import useThemeLibrary from "../web/Hooks/useThemeLibrary.js";
 import { getArtisticStyle, getThemeTier } from "../web/Themes/ArtisticTheme.js";
-import { readTheme, saveTheme } from "../web/Utils/preferences.js";
+import { readTextSize, readTheme, saveTextSize, saveTheme } from "../web/Utils/preferences.js";
 import { DEFAULT_THEME, getThemeAvailability, resolveThemeSelection } from "../web/Utils/themeSelection.js";
 
 // Same values as the web app's :root and :root[data-theme="high-contrast"].
@@ -20,6 +20,7 @@ const MAP = {
   "--text-primary": "text", "--text-secondary": "textSecondary", "--border": "border",
   "--accent": "accent", "--button-background": "button", "--button-hover": "buttonHover",
 };
+const TEXT_SCALE = { default: 1, large: 1.125, "extra-large": 1.25 };
 const isColour = (v) => typeof v === "string" && /^(#|rgb)/i.test(v);
 
 export function buildTokens(themeId, art) {
@@ -51,6 +52,9 @@ export function ThemeProvider({ children }) {
   const { library, readiness } = themeLibrary;
   const [savedTheme, setSavedTheme] = useState(readTheme);
   const [preferenceError, setPreferenceError] = useState("");
+  const [textSize, setTextSizeState] = useState(readTextSize);
+  const setTextSize = useCallback((size) => { saveTextSize(size); setTextSizeState(size); }, []);
+  const textScale = TEXT_SCALE[textSize] || 1;
 
   const selection = useMemo(
     () => resolveThemeSelection(savedTheme, library, readiness),
@@ -90,12 +94,12 @@ export function ThemeProvider({ children }) {
 
   const value = useMemo(() => ({
     ...themeLibrary,
-    t, art, tier,
+    t, art, tier, textSize, setTextSize, textScale,
     savedTheme, equippedTheme,
     equippedThemeName: library.find((x) => x.id === equippedTheme)?.name || "Default Dark",
     availability: selection.availability,
     preferenceError, getAvailability, equipTheme,
-  }), [themeLibrary, t, art, tier, savedTheme, equippedTheme, library, selection.availability, preferenceError, getAvailability, equipTheme]);
+  }), [themeLibrary, t, art, tier, textSize, setTextSize, textScale, savedTheme, equippedTheme, library, selection.availability, preferenceError, getAvailability, equipTheme]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

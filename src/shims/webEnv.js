@@ -74,6 +74,10 @@ export function installWebEnv({ persist = {}, initial = {} } = {}) {
   put(w, "removeEventListener", remove);
   put(w, "dispatchEvent", dispatch);
   put(w, "matchMedia", matchMedia);
+  put(w, "confirm", (message) => new Promise((resolve) => require("react-native").Alert.alert("Please confirm", String(message), [
+    { text: "Cancel", style: "cancel", onPress: () => resolve(false) },
+    { text: "Confirm", onPress: () => resolve(true) },
+  ], { cancelable: true, onDismiss: () => resolve(false) })));
   put(w, "localStorage", localStorage);
   put(w, "document", document);
   if (!w.location) put(w, "location", { href: "", pathname: "/", search: "", hash: "", origin: "" });

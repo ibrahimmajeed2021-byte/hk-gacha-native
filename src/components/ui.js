@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
 import { ArrowLeft, ChevronDown, ChevronRight, Settings } from "lucide-react-native";
 import { useThemes } from "../theme/ThemeProvider";
@@ -7,8 +7,13 @@ import { useThemes } from "../theme/ThemeProvider";
 export const go = (to) => router.push(to);
 
 export function Txt({ style, secondary, children, ...rest }) {
-  const { t } = useThemes();
-  return <Text {...rest} style={[{ color: secondary ? t.textSecondary : t.text, fontSize: 16, lineHeight: 24 }, style]}>{children}</Text>;
+  const { t, textScale } = useThemes();
+  const flat = StyleSheet.flatten([{ color: secondary ? t.textSecondary : t.text, fontSize: 16, lineHeight: 24 }, style]);
+  if (textScale !== 1) {
+    flat.fontSize = Math.round(flat.fontSize * textScale);
+    if (flat.lineHeight) flat.lineHeight = Math.round(flat.lineHeight * textScale);
+  }
+  return <Text {...rest} style={flat}>{children}</Text>;
 }
 
 export function Panel({ style, children }) {

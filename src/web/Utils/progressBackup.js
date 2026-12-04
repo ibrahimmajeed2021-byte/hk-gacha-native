@@ -251,28 +251,11 @@ export function exportProgress(mode) {
   // Convert backup to JSON
   const json = JSON.stringify(backup, null, 2);
 
-  // Create downloadable file
-  const blob = new Blob([json], {
-    type: "application/json",
-  });
-
-  const url = URL.createObjectURL(blob);
-
-  const link = document.createElement("a");
-
-  link.href = url;
-
-  link.download =
-    `hk-gacha-${mode}-backup-` +
-    `${new Date().toISOString().slice(0, 10)}.json`;
-
-  document.body.appendChild(link);
-
-  link.click();
-  link.remove();
-
-  // Clean up temporary URL
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  // Native: the caller shares the JSON text instead of downloading a file.
+  return {
+    json,
+    filename: `hk-gacha-${mode}-backup-${new Date().toISOString().slice(0, 10)}.json`,
+  };
 }
 
 // Import progress for one game mode
@@ -344,7 +327,7 @@ export async function importProgress(file, expectedMode) {
     : "";
 
   // Ask before replacing existing progress
-  const confirmed = window.confirm(
+  const confirmed = await window.confirm(
     `Import this ${modeName} backup?\n\n` +
       `Cards collected: ${restoredProgress.collectedIds.length}\n` +
       `Packs opened: ${restoredProgress.packsOpened}\n` +
