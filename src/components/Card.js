@@ -59,6 +59,21 @@ const Card = ({ card, rarityConfig, isRevealed, onReveal, revealIndex, isReveali
     if (shown && animateReveal) Animated.timing(flip, { toValue: 1, duration: 350, easing: Easing.out(Easing.back(1.4)), useNativeDriver: true }).start();
   }, [shown, animateReveal, flip]);
 
+  if (collectionView === "list") return <>
+    <Pressable disabled={isLocked} onPress={() => setShowDetails(true)} accessibilityLabel={isLocked ? "Not collected " + card.name : `View ${card.name} details`}
+      style={{ width: "100%", flexDirection: "row", alignItems: "center", gap: 12, padding: 8, borderRadius: 12, borderWidth: 2, borderColor: rarity.color, backgroundColor: "#10141c", opacity: isLocked ? 0.75 : 1 }}>
+      <View style={{ width: 56, height: 72, alignItems: "center", justifyContent: "center" }}>
+        {isLocked ? <LockKeyhole size={28} color="#8a96a8" /> : <CardArtwork card={card} style={{ width: 56, height: 72 }} />}
+      </View>
+      <View style={{ flex: 1 }}>
+        <Txt numberOfLines={2} style={{ fontWeight: "800" }}>{card.name}</Txt>
+        <Txt style={{ color: rarity.color, fontSize: 13, lineHeight: 18 }}>{rarity.name}</Txt>
+        <Txt secondary numberOfLines={1} style={{ fontSize: 13, lineHeight: 18, textTransform: "capitalize" }}>{String(card.category || "").replace(/-/g, " ")} · {card.game === "hollow" ? "Hollow Knight" : "Silksong"}</Txt>
+      </View>
+      <Txt style={{ fontSize: 12, color: isLocked ? "#8a96a8" : "#4ade80" }}>{isLocked ? "Not Collected" : "Collected"}</Txt>
+    </Pressable>
+    {showDetails && <CardDetails card={card} rarityConfig={rarityConfig} onClose={() => setShowDetails(false)} />}
+  </>;
   if (isLocked) return <View style={frame(width, rarity.color, { backgroundColor: "#10141c", justifyContent: "space-between" })}>
     <View style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 4 }}><LockKeyhole size={36} color="#8a96a8" /><Txt secondary style={{ fontSize: 12 }}>Not Collected</Txt></View>
     <Info card={card} rarity={rarity} />
