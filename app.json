@@ -7,7 +7,12 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0B0D12",
-    "plugins": ["expo-router"],
-    "experiments": { "typedRoutes": false }
+    "plugins": [
+      "expo-router",
+      ["expo-audio", { "enableBackgroundPlayback": false }]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
   }
 }

@@ -4,6 +4,8 @@ import { router, useLocalSearchParams } from "expo-router";
 import * as Clipboard from "expo-clipboard";
 import { BookOpen, Bell, ChevronRight, Database, Download, Gamepad2, History, Info, Infinity as InfinityIcon, Layers, Music, Palette, RefreshCw,
   Settings as SettingsIcon, ShieldCheck, Trash2, Type, Upload } from "lucide-react-native";
+import MusicSettings from "../components/AudioSettings";
+import PackFeedbackSettings from "../components/PackFeedback";
 import Screen from "../components/Screen";
 import { SearchField, Segmented } from "../components/controls";
 import { Button, Disclosure, Link, PageHeader, Panel, Txt } from "../components/ui";
@@ -272,8 +274,8 @@ export default function Settings() {
     {active === "software-update" && <SoftwareUpdate />}
     {active === "appearance" && <Appearance />}
     {active === "accessibility" && <Accessibility skip={skip} setSkip={setSkip} />}
-    {active === "music" && <Pending icon={Music} title="Music & Sound" text="Soundtrack library, volume and sound-effect controls arrive with the audio stage of the port." />}
-    {active === "notifications" && <Pending icon={Bell} title="Notifications & Haptics" text="Pack alerts and haptic feedback arrive with the audio and haptics stage of the port." />}
+    {active === "music" && <MusicSettings />}
+    {active === "notifications" && <PackFeedbackSettings />}
     {active === "gameplay" && <Gameplay skip={skip} setSkip={setSkip} />}
     {active === "saved-progress" && <SaveData />}
     {active === "about" && <About />}

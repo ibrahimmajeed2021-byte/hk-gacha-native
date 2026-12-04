@@ -18,7 +18,7 @@ import { readSkipRevealAnimations } from "../web/Utils/preferences.js";
 import { getThemeTier } from "../web/Themes/ThemeRarity.js";
 import { getPackThemeQueue, packRewardIdentity } from "../web/Utils/packRewards.js";
 import adjustedDropRates from "../web/Utils/adjustedDropRates.js";
-import { prepareGameSounds } from "../web/Utils/gameSounds.js";
+import { prepareGameSounds } from "../audio/sounds";
 import { CINEMATIC_EVENT, revealDuration, strongestCinematic, isCinematic } from "../web/Utils/revealCinematics.js";
 import { refreshSavedArtwork } from "../web/Utils/cardArtwork.js";
 
