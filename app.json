@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "HK Gacha",
+    "slug": "hk-gacha",
+    "version": "1.19.3",
+    "scheme": "hkgacha",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0D12",
+    "plugins": ["expo-router"],
+    "experiments": { "typedRoutes": false }
+  }
+}
