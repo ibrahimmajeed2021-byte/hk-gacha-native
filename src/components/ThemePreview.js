@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Modal, Pressable, ScrollView, View } from "react-native";
 import { CheckCircle, Crown, Eye, Gem, Home, Lamp, Layers, Lock, Package, Palette, Settings, Sparkles, Trophy, X } from "lucide-react-native";
-import { Link, ProgressBar, Txt } from "./ui";
+import { Link, ProgressBar, Txt, Panel, headingStyle } from "./ui";
+import { ArtLayer, Backdrop, GameArt } from "./art";
 import { ThemeScope, useThemes } from "../theme/ThemeProvider";
 import { getThemeDesign, hasThemeDesign } from "../web/Themes/ThemeDesigns.js";
 import { getArtisticStyle, getThemeTier } from "../web/Themes/ArtisticTheme.js";
@@ -23,7 +24,7 @@ function Action({ children, onPress, disabled, icon: Icon, style }) {
 }
 
 function Body({ theme, design, designAvailable, availability, equipped, onEquip, onClose }) {
-  const { t, art } = useThemes();
+  const { t, art, kit, artThemeId } = useThemes();
   const [page, setPage] = useState("Home");
   const [revealed, setRevealed] = useState([]);
   const [err, setErr] = useState("");
@@ -39,12 +40,13 @@ function Body({ theme, design, designAvailable, availability, equipped, onEquip,
     if (availability !== "unlocked" || equipped || !onEquip) return;
     try { onEquip(); } catch (e) { setErr(e.message || "Unable to equip theme."); }
   };
-  const box = { backgroundColor: t.panel, borderColor: t.border, borderWidth: 1, borderRadius: t.radius.large, padding: 14, gap: 8 };
+  const box = { overflow: "hidden", backgroundColor: t.panel, borderColor: t.border, borderWidth: 1, borderRadius: t.radius.large, padding: 14, gap: 8 };
   const heading = (txt, right) => <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
     <Txt style={{ fontSize: 17, fontWeight: "800" }}>{txt}</Txt>{right}</View>;
   const cards = (page === "Home" || page === "Packs" || page === "Collection");
 
   return <View style={{ flex: 1, backgroundColor: t.background }}>
+    <Backdrop />
     <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 14, paddingTop: 54, borderBottomWidth: 1, borderBottomColor: t.border }}>
       <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}><Eye size={24} color={t.accent} /><Txt accessibilityRole="header" style={{ fontSize: 20, fontWeight: "800" }}>Theme Preview</Txt></View>
       <Pressable onPress={onClose} accessibilityLabel="Close theme preview" style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center" }}><X size={24} color={t.text} /></Pressable>
@@ -61,9 +63,12 @@ function Body({ theme, design, designAvailable, availability, equipped, onEquip,
 
       {!hasDesign ? <View style={[box, { alignItems: "center" }]}><Sparkles size={40} color={t.accent} /><Txt style={{ fontSize: 18, fontWeight: "800" }}>Design coming soon</Txt>
         <Txt secondary style={{ textAlign: "center" }}>The visual appearance for this theme has not been implemented yet.</Txt></View> : <>
-        <View style={[box, { alignItems: "center", paddingVertical: 28, borderColor: art?.["--accent"] || t.accent, borderWidth: 2 }]}>
+        <View style={[box, { alignItems: "center", paddingVertical: 28, borderColor: art?.["--accent"] || t.accent, borderWidth: 2, overflow: "hidden" }]}>
+          {kit?.environment && <ArtLayer value={kit.environment} />}
+          {kit?.tier >= 3 && <GameArt themeId={artThemeId} tier={kit.tier} placement="preview" />}
+          {kit?.tier >= 2 && <ArtLayer value={`linear-gradient(0deg, ${t.background}, transparent 70%)`} />}
           {!art?.["--individual-art"] && <Icon size={40} color={t.accent} />}
-          <Txt style={{ fontSize: 22, fontWeight: "800", textAlign: "center" }}>{theme.name}</Txt>
+          <Txt style={[{ fontSize: 22, fontWeight: "800", textAlign: "center" }, headingStyle(kit, t.accent)]}>{theme.name}</Txt>
           <Txt secondary style={{ textAlign: "center" }}>{d?.subtitle || "Hollow Knight & Silksong"}</Txt>
           {art?.["--individual-art"] && REGIONAL_SCENES[theme.id] && <Txt secondary style={{ fontStyle: "italic", textAlign: "center" }}>{REGIONAL_SCENES[theme.id][0]}</Txt>}
           {tier === 6 && theme.id === "eternal-kingdoms" && <Txt style={{ color: t.accent }}>Two kingdoms · One legacy</Txt>}

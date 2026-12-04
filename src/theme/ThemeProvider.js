@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import useThemeLibrary from "../web/Hooks/useThemeLibrary.js";
 import { getArtisticStyle, getThemeTier } from "../web/Themes/ArtisticTheme.js";
 import { readTextSize, readTheme, saveTextSize, saveTheme } from "../web/Utils/preferences.js";
+import { buildArtKit } from "./artKit";
 import { DEFAULT_THEME, getThemeAvailability, resolveThemeSelection } from "../web/Utils/themeSelection.js";
 
 // Same values as the web app's :root and :root[data-theme="high-contrast"].
@@ -43,7 +44,7 @@ const ThemeContext = createContext(null);
 export function ThemeScope({ theme, children }) {
   const ctx = useContext(ThemeContext);
   const art = useMemo(() => getArtisticStyle(theme), [theme]);
-  const value = useMemo(() => ({ ...ctx, t: buildTokens(theme.id, art), art, tier: getThemeTier(theme) }), [ctx, theme, art]);
+  const value = useMemo(() => ({ ...ctx, t: buildTokens(theme.id, art), art, kit: buildArtKit(art), artThemeId: theme.id, tier: getThemeTier(theme) }), [ctx, theme, art]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
@@ -64,6 +65,7 @@ export function ThemeProvider({ children }) {
   const definition = library.find((t) => t.id === equippedTheme);
   const art = useMemo(() => getArtisticStyle(definition), [definition]);
   const tier = getThemeTier(definition);
+  const kit = useMemo(() => buildArtKit(art), [art]);
   const t = useMemo(() => buildTokens(equippedTheme, art), [equippedTheme, art]);
 
   useEffect(() => {
@@ -94,12 +96,12 @@ export function ThemeProvider({ children }) {
 
   const value = useMemo(() => ({
     ...themeLibrary,
-    t, art, tier, textSize, setTextSize, textScale,
+    t, art, kit, tier, artThemeId: equippedTheme, textSize, setTextSize, textScale,
     savedTheme, equippedTheme,
     equippedThemeName: library.find((x) => x.id === equippedTheme)?.name || "Default Dark",
     availability: selection.availability,
     preferenceError, getAvailability, equipTheme,
-  }), [themeLibrary, t, art, tier, textSize, setTextSize, textScale, savedTheme, equippedTheme, library, selection.availability, preferenceError, getAvailability, equipTheme]);
+  }), [themeLibrary, t, art, kit, tier, textSize, setTextSize, textScale, savedTheme, equippedTheme, library, selection.availability, preferenceError, getAvailability, equipTheme]);
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

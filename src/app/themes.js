@@ -1,3 +1,5 @@
+import { ArtLayer, GameArt } from "../components/art";
+import { buildArtKit } from "../theme/artKit";
 import { memo, useCallback, useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
@@ -68,13 +70,17 @@ const ThemeCard = memo(function ThemeCard({ theme, equipped, availability, onEqu
   const unlocked = availability === "unlocked";
   const reqOk = hasRequirements(theme) && availability !== "unavailable";
   const status = equipped ? "Equipped" : unlocked ? "Unlocked" : availability === "unavailable" ? "Unavailable" : "Locked";
+  const kit = useMemo(() => buildArtKit(art), [art]);
   const bg = art?.["--background"] || t.surface;
   const accent = art?.["--accent"] || t.accent;
   const breakdown = useMemo(() => showReq && reqOk ? categoryBreakdown(theme) : [], [theme, showReq, reqOk]);
   const Meta = ({ children }) => <Txt secondary style={{ fontSize: 14, lineHeight: 20 }}>{children}</Txt>;
 
   return <View style={{ borderRadius: t.radius.large, borderWidth: equipped ? 2 : 1, borderColor: equipped ? t.accent : rarity.color, backgroundColor: t.panel, overflow: "hidden", opacity: unlocked ? 1 : 0.95 }}>
-    <View style={{ height: 96, backgroundColor: bg, alignItems: "center", justifyContent: "center", borderBottomWidth: 2, borderBottomColor: accent }}>
+    <View style={{ height: 96, backgroundColor: bg, alignItems: "center", justifyContent: "center", borderBottomWidth: 2, borderBottomColor: accent, overflow: "hidden" }}>
+      {(kit.environment || kit.card) && <ArtLayer value={kit.environment || kit.card} />}
+      {kit.tier >= 3 && <GameArt themeId={theme.id} tier={kit.tier} placement="gallery" />}
+      {kit.tier >= 2 && <ArtLayer value={`linear-gradient(0deg, ${bg}, transparent 75%)`} />}
       <View style={{ width: 56, height: 56, borderRadius: 28, borderWidth: 2, borderColor: accent, alignItems: "center", justifyContent: "center", backgroundColor: art?.["--surface"] || t.elevated }}>
         <Icon size={32} color={accent} />
       </View>

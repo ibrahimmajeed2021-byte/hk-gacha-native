@@ -6,6 +6,8 @@ import { isCinematic, revealDuration } from "../web/Utils/revealCinematics.js";
 import CardArtwork from "./CardArtwork";
 import CardDetails from "./CardDetails";
 import { Txt } from "./ui";
+import { ArtLayer, GameArt } from "./art";
+import { useThemes } from "../theme/ThemeProvider";
 
 export function useCardWidth(columns = 2, gutter = 24, gap = 10) {
   const { width } = useWindowDimensions();
@@ -49,6 +51,7 @@ function Revealing({ rarity, width }) {
 }
 
 const Card = ({ card, rarityConfig, isRevealed, onReveal, revealIndex, isRevealing, isNew = false, animateReveal = true, isLocked = false, packPull = false, collectionView = null, width: widthProp }) => {
+  const { t, kit, artThemeId } = useThemes();
   const auto = useCardWidth();
   const width = widthProp || auto;
   const [showDetails, setShowDetails] = useState(false);
@@ -81,6 +84,9 @@ const Card = ({ card, rarityConfig, isRevealed, onReveal, revealIndex, isReveali
   if (isRevealing) return <Revealing rarity={rarity} width={width} />;
   if (!isRevealed) return <Pressable accessibilityLabel={Number.isInteger(revealIndex) ? "Reveal card " + (revealIndex + 1) : "Reveal card"} onPress={() => onReveal?.(revealIndex)}>
     <LinearGradient colors={["#29364a", "#10141c"]} style={frame(width, "#65758c")}>
+      {kit?.card && <ArtLayer value={kit.card} />}
+      {kit?.card && <ArtLayer value={`linear-gradient(0deg, ${t.background}, transparent 48%)`} />}
+      {kit && artThemeId && <GameArt themeId={artThemeId} tier={kit.tier} placement="card" />}
       <Txt style={{ fontWeight: "800", fontSize: 14 }}>Tap to Reveal</Txt>
     </LinearGradient>
   </Pressable>;
