@@ -49,8 +49,8 @@ export function Select({ label, value, options, onChange, style }) {
               const on = o.value === value;
               return <View key={o.value}>
                 {header && <Txt secondary style={{ paddingHorizontal: 14, paddingTop: 10, fontWeight: "800", fontSize: 13 }}>{header}</Txt>}
-                <Pressable onPress={() => { onChange(o.value); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: on }}
-                  style={{ minHeight: 48, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: on ? t.elevated : "transparent" }}>
+                <Pressable disabled={o.disabled} onPress={() => { onChange(o.value); setOpen(false); }} accessibilityRole="button" accessibilityState={{ selected: on }}
+                  style={{ minHeight: 48, paddingHorizontal: 14, flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: on ? t.elevated : "transparent", opacity: o.disabled ? 0.4 : 1 }}>
                   <Txt style={{ flex: 1, color: on ? t.accent : t.text, fontWeight: on ? "800" : "400" }}>{o.label}</Txt>
                   {on && <Check size={20} color={t.accent} />}
                 </Pressable>

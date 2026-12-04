@@ -6,6 +6,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { hydrate } from "../shims/bootstrap";
 import { ThemeProvider, useThemes } from "../theme/ThemeProvider";
 import BottomNav from "../components/BottomNav";
+import GeoWelcome from "../components/GeoWelcome";
 
 function Shell() {
   const { t } = useThemes();
@@ -13,6 +14,7 @@ function Shell() {
     <StatusBar style="light" />
     <View style={{ flex: 1 }}><Slot /></View>
     <BottomNav />
+    <GeoWelcome />
   </View>;
 }
 
