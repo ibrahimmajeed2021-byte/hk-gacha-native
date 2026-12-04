@@ -60,20 +60,23 @@ export function installWebEnv({ persist = {}, initial = {} } = {}) {
   };
   const matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
 
-  g.localStorage = localStorage;
-  g.Event = g.Event || WebEvent;
-  g.CustomEvent = WebCustomEvent;
-  g.document = document;
-  if (!g.window) g.window = g;
-  g.window.addEventListener = add;
-  g.window.removeEventListener = remove;
-  g.window.dispatchEvent = dispatch;
-  g.window.matchMedia = matchMedia;
-  g.window.localStorage = localStorage;
-  g.window.document = document;
-  g.window.location = g.window.location || { href: "", pathname: "/", search: "", hash: "", origin: "" };
-  g.window.setTimeout = g.setTimeout.bind(g);
-  g.window.clearTimeout = g.clearTimeout.bind(g);
+  const put = (obj, key, value) => {
+    try { obj[key] = value; return; } catch { /* getter-only */ }
+    try { Object.defineProperty(obj, key, { value, configurable: true, writable: true }); } catch { /* locked */ }
+  };
+  const w = g.window || g;
+  put(g, "localStorage", localStorage);
+  put(g, "Event", g.Event || WebEvent);
+  put(g, "CustomEvent", WebCustomEvent);
+  put(g, "document", document);
+  put(g, "window", w);
+  put(w, "addEventListener", add);
+  put(w, "removeEventListener", remove);
+  put(w, "dispatchEvent", dispatch);
+  put(w, "matchMedia", matchMedia);
+  put(w, "localStorage", localStorage);
+  put(w, "document", document);
+  if (!w.location) put(w, "location", { href: "", pathname: "/", search: "", hash: "", origin: "" });
   try {
     if (!g.navigator) g.navigator = {};
     if (g.navigator.onLine === undefined) Object.defineProperty(g.navigator, "onLine", { value: true, configurable: true });
