@@ -35,9 +35,9 @@ export function Button({ onPress, children, style, active, icon: Icon, disabled 
 }
 
 // Navigates like a web <Link>.
-export function Link({ to, children, style, icon: Icon, chevron = false }) {
+export function Link({ to, children, style, icon: Icon, chevron = false, onPress }) {
   const { t } = useThemes();
-  return <Pressable onPress={() => go(to)} accessibilityRole="link"
+  return <Pressable onPress={() => { onPress?.(); go(to); }} accessibilityRole="link"
     style={({ pressed }) => [{
       minHeight: 44, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8,
       paddingHorizontal: 16, borderRadius: t.radius.medium, borderWidth: 1, borderColor: t.border,
