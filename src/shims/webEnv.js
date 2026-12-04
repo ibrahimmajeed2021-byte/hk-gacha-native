@@ -1,0 +1,83 @@
+// Minimal browser-environment shim so the web game's logic (Utils, Hooks, Config)
+// runs unchanged on React Native. localStorage is a synchronous map that is
+// hydrated from, and written through to, AsyncStorage.
+export function installWebEnv({ persist = {}, initial = {} } = {}) {
+  const g = globalThis;
+  const map = new Map(Object.entries(initial));
+
+  const localStorage = {
+    get length() { return map.size; },
+    key: (i) => Array.from(map.keys())[i] ?? null,
+    getItem: (k) => (map.has(String(k)) ? map.get(String(k)) : null),
+    setItem: (k, v) => {
+      map.set(String(k), String(v));
+      persist.set?.(String(k), String(v));
+    },
+    removeItem: (k) => {
+      map.delete(String(k));
+      persist.remove?.(String(k));
+    },
+    clear: () => {
+      const keys = Array.from(map.keys());
+      map.clear();
+      persist.removeMany?.(keys);
+    },
+  };
+
+  const listeners = new Map();
+  const add = (type, fn) => {
+    if (!listeners.has(type)) listeners.set(type, new Set());
+    listeners.get(type).add(fn);
+  };
+  const remove = (type, fn) => listeners.get(type)?.delete(fn);
+  const dispatch = (event) => {
+    listeners.get(event.type)?.forEach((fn) => {
+      try { fn(event); } catch (e) { console.warn(e); }
+    });
+    return true;
+  };
+
+  class WebEvent {
+    constructor(type, init = {}) { this.type = type; Object.assign(this, init); }
+  }
+  class WebCustomEvent extends WebEvent {
+    constructor(type, init = {}) { super(type); this.detail = init.detail; }
+  }
+
+  const documentElement = { dataset: {}, style: { setProperty() {}, removeProperty() {} }, setAttribute() {}, removeAttribute() {} };
+  const document = {
+    hidden: false,
+    visibilityState: "visible",
+    documentElement,
+    body: { dataset: {}, style: {} },
+    addEventListener: add,
+    removeEventListener: remove,
+    dispatchEvent: dispatch,
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    getElementById: () => null,
+    createElement: () => ({ style: {}, setAttribute() {}, appendChild() {} }),
+  };
+  const matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+
+  g.localStorage = localStorage;
+  g.Event = g.Event || WebEvent;
+  g.CustomEvent = WebCustomEvent;
+  g.document = document;
+  if (!g.window) g.window = g;
+  g.window.addEventListener = add;
+  g.window.removeEventListener = remove;
+  g.window.dispatchEvent = dispatch;
+  g.window.matchMedia = matchMedia;
+  g.window.localStorage = localStorage;
+  g.window.document = document;
+  g.window.location = g.window.location || { href: "", pathname: "/", search: "", hash: "", origin: "" };
+  g.window.setTimeout = g.setTimeout.bind(g);
+  g.window.clearTimeout = g.clearTimeout.bind(g);
+  try {
+    if (!g.navigator) g.navigator = {};
+    if (g.navigator.onLine === undefined) Object.defineProperty(g.navigator, "onLine", { value: true, configurable: true });
+  } catch { /* read-only navigator */ }
+  const hydrate = (entries) => { for (const [k, v] of Object.entries(entries)) map.set(k, String(v)); };
+  return { localStorage, listeners, hydrate };
+}

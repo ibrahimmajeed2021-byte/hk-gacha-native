@@ -1,0 +1,643 @@
+[
+  {
+    "version": "1.19.3",
+    "date": "2026-12-03",
+    "title": "Status-Bar Edge Colour",
+    "added": [],
+    "improved": [
+      "Provide a dedicated theme-coloured top-edge sampling element for mobile WebKit without adding visible header space or moving controls. Native status-bar appearance depends on the installed browser."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.19.2",
+    "date": "2026-12-03",
+    "title": "Themed Status Bar",
+    "added": [],
+    "improved": [
+      "Synchronise browser theme colour and page canvas with the equipped appearance. Remove forced iOS status-bar styling so supported Home Screen apps can use their page colour. Existing installed apps may retain native styling until relaunched; no gameplay or layout changes."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.19.1",
+    "date": "2026-12-03",
+    "title": "Mobile Safe-Area Stability",
+    "added": [],
+    "improved": [
+      "Keep the header and navigation outside the scrolling content on mobile, including Settings shortcuts and pack result anchors.",
+      "Remove the empty mobile header row and place Settings beside each page heading, immediately below the status bar. The themed background extends to the top edge.",
+      "Remove redundant mobile layout padding at larger text sizes; preserve pinch zoom, theme styles and all gameplay."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.19.0",
+    "date": "2026-12-03",
+    "title": "Regional Mastery & Merchant Guidance",
+    "added": [
+      "Progress-aware Shop recommendations explain useful permanent upgrades, affordable next purchases and regions worth targeting.",
+      "Regional update celebrations notify existing players when revised requirements complete a theme."
+    ],
+    "improved": [
+      "Reviewed regional requirements for all 101 regional themes, with 51 corrected requirement sets and 23 theme rarity promotions. Every regional theme still requires full collection completion; previously earned themes remain protected.",
+      "New Rare and Epic artwork and tier-consistent designs, with 76 locally optimised WebP assets.",
+      "Cartographer's Map targets missing regional cards and adds a conditional 25% precision opportunity for Common through Epic rolls. Existing three-pack duration, base price and Legendary/Mythic selection caps are retained; rarity odds are unchanged.",
+      "Compact title-free header retains the Settings cog. Installed mobile apps anchor navigation to the display and handle status-bar and home-indicator safe areas."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.18.2",
+    "date": "2026-12-03",
+    "title": "Fortune & Progression",
+    "added": [
+      "Normal Mode Geo conversion improves at collection milestones, with current and next earning rates displayed in the Shop.",
+      "Permanent and temporary probability columns appear when relevant, calculated using the same ordinary draw functions as pack generation.",
+      "Visible progression notices report successful permanent upgrades, adaptive rarity changes and Geo milestones."
+    ],
+    "improved": [
+      "New pack income snapshots preserve the rate and booster effects at generation; old rewards and unfinished legacy packs retain their original rules.",
+      "Repeatable extra-pack purchase quotes use income-aware price safeguards; existing inventory, permanent upgrade prices, catalogue weights and theme requirements are unchanged."
+    ],
+    "removed": [],
+    "pr": 34,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.18.1",
+    "date": "2026-12-03",
+    "title": "Mobile Navigation Stability",
+    "added": [],
+    "improved": [
+      "Improved mobile bottom navigation alignment after pinch-to-zoom, viewport resizing and rapid scrolling.",
+      "Kept native zoom, safe-area spacing and the existing internal scroll container; viewport updates are event-driven and paused while hidden."
+    ],
+    "removed": [],
+    "pr": 33,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.18.0",
+    "date": "2026-12-03",
+    "title": "The Kingdoms Reimagined Update",
+    "added": [
+      "50 individually redesigned themes across Rare (37), Epic (3), Legendary (5) and Mythic (5), within the existing 116-theme library.",
+      "Authentic credited game scenery, layered landscapes and regional gradients for Rare; bespoke engravings, illuminated controls and atmospheric layers for Epic.",
+      "Five Legendary interfaces with individual architectural component shapes, card backs, ornate collection-ring frames and pack indicators.",
+      "Five living Mythic environments with moving button highlights, travelling outlines and rotating ornamental progress rings. Eternal Kingdoms has an exclusive dual-kingdom panorama, seal, third ornamental ring and final completion ceremony.",
+      "Theme unlock celebrations for pack and shop rewards, including the theme artwork and an equip action."
+    ],
+    "improved": [
+      "Theme previews reflect the equipped interface without changing the save or unlocking a theme.",
+      "Motion honours Reduce Theme Motion and system reduced motion, and pauses when the app is backgrounded.",
+      "Lazy image loading, local WebP staging and graceful visual fallbacks for unavailable artwork.",
+      "Common and Uncommon designs, the card catalogue, rarity odds, unlock requirements, Geo economy and save format remain unchanged."
+    ],
+    "removed": [],
+    "pr": 32,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.17.0",
+    "date": "2026-12-02",
+    "title": "The Mobile Experience Update",
+    "added": [
+      "Searchable grouped Settings, searchable Pack History, and compact Rewards navigation.",
+      "Quick collection filters and expandable progress breakdowns, with a compact theme gallery and shop category browsing."
+    ],
+    "improved": [
+      "Mobile-first navigation keeps Settings in the header and preserves home progress rings, Geo balance and closest achievement and theme goals.",
+      "Pack opening, Collection, Shop, Rewards, Achievements, Themes, Pack History and Settings use more compact responsive layouts without removing existing features.",
+      "Collapsed artwork and detail panels defer unnecessary rendering; accessible filter labels and larger text layouts retain readable controls.",
+      "Service-worker startup safely handles blocked registration without affecting the game or update safety."
+    ],
+    "removed": [],
+    "pr": 31,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.16.2",
+    "date": "2026-12-02",
+    "title": "Geo Reward Visibility",
+    "added": [
+      "Achievement notifications show the exact Geo credited, including eligible Scholar's Wisdom bonuses.",
+      "Newly earned achievement Geo is also shown in pack results and shop confirmations."
+    ],
+    "improved": [
+      "The Normal Mode homepage shows a more prominent available Geo balance above the beginner guide. Endless Mode remains independent."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.16.1",
+    "date": "2026-12-02",
+    "title": "Geo Shop Sorting",
+    "added": [],
+    "improved": [
+      "All nine permanent upgrades appear first, followed by consumables ordered from Common to Mythic. Search, category filters and Inventory retain the same rarity order."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.16.0",
+    "date": "2026-12-02",
+    "title": "The Merchant's Legacy Update",
+    "added": [
+      "23 new Geo Shop items for a total of 42, including five additional permanent upgrade paths (45 upgrade levels across nine paths).",
+      "Collection targeting by kingdom, region and card category; special ten-card packs, guaranteed-card blessings, Dream Gate free-pack activation and recorded duplicate exchanges.",
+      "26 Geo & Shop achievements and four exclusive shop themes: Merchant's Sanctuary, Golden Kingdom, Eternal Prosperity and Sovereign of Fortune.",
+      "Rarity-bound purchases, rotating offers, search, expanded category filters and item guides with worked examples.",
+      "Version 6 Normal Mode backups support new inventory targets, duplicate records, active special packs and merchant history, while retaining version 5 import compatibility."
+    ],
+    "improved": [
+      "Premium prices and shared cooldowns protect endgame progression. Direct Mythic guarantees are limited to the final missing card; ordinary card weights and catalogue requirements are unchanged.",
+      "Permanent and temporary rarity bonuses do not multiply; combined selection and charge retention are capped.",
+      "Unused missing-card items automatically refund their purchase price if their target rarity is naturally completed; refunds reverse spending without increasing lifetime earnings or resetting cooldowns.",
+      "Purchase and activation confirmation, targeting controls and feedback stay inside the selected card. Shop transactions and rewards use the existing Normal Mode save.",
+      "Ten-card packs are accounted for in pack statistics, history and rewards. Endless Mode remains independent."
+    ],
+    "removed": [],
+    "pr": 30,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.15.3",
+    "date": "2026-12-02",
+    "title": "Inline Shop Confirmations",
+    "added": [],
+    "improved": [
+      "Purchase and activation confirmation panels appear inside the selected shop item card, alongside the price and Confirm and Cancel buttons.",
+      "Transaction success and error feedback stays with the selected item. Changing categories cancels the pending confirmation. A changed purchase price requires a new confirmation."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.15.2",
+    "date": "2026-12-02",
+    "title": "Geo Shop Guide & Navigation",
+    "added": [
+      "Dedicated Shop tab in the main navigation, with the existing Packs shortcut retained.",
+      "Expandable explanations, examples and restrictions for every Geo Shop item, including all permanent upgrade levels and costs.",
+      "About the Geo Shop section explains earnings, activation, stacking and Normal Mode restrictions."
+    ],
+    "improved": [
+      "Item examples use actual configured effects, normalized starting drop rates and current permanent upgrades. Prices and economy rules remain unchanged."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.15.1",
+    "date": "2026-12-02",
+    "title": "Geo Shop Price Visibility",
+    "added": [],
+    "improved": [
+      "Shop items always show their current purchase price, including unaffordable items and items on cooldown.",
+      "Unaffordable items display the additional Geo needed. Maxed upgrades show their completion status rather than a nonexistent next-level price."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.15.0",
+    "date": "2026-12-02",
+    "title": "The Geo & Fortune Update",
+    "added": [
+      "Geo currency in Normal Mode: one-time achievement rewards and completed pack score income (1 Geo per 30 points, capped at 15 per pack after bonuses).",
+      "Geo Shop and Inventory: 19 item types, including 20 permanent upgrade levels across four upgrade paths and 15 consumables.",
+      "Fortune and collection boosters, pack restoration, timed regeneration blessings and weekly stock limits for Geo income boosters.",
+      "One-time full-screen introduction with an exact historical reward breakdown for previously unlocked achievements and up to 500 retained completed packs.",
+      "Backup version 5 stores Geo, reward receipts, purchased upgrades, inventory, active boosters and welcome acknowledgement. Older Normal backups migrate; Endless remains separate."
+    ],
+    "improved": [
+      "Expanded storage up to 10 packs and permanent regeneration upgrades down to 9 minutes 30 seconds, with additional temporary speed boosts.",
+      "Distinct 2.6-second Legendary and 4.6-second Mythic reveal ceremonies, original synthesized sound effects, music ducking, skip controls and reduced-motion support.",
+      "Wallet and active booster summaries, achievement Geo reward labels, and exact completed-pack Geo payouts.",
+      "Notification scheduling supports upgraded capacity and regeneration deadlines when the compatible push server is deployed.",
+      "Unboosted adaptive probabilities, existing catalogue and collection rewards are preserved."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.14.0",
+    "date": "2026-12-02",
+    "title": "The Definitive Catalogue Update",
+    "added": [
+      "Related artwork labels and source links for contextual card images.",
+      "Automatic preservation of previously earned rarity milestones and regional themes.",
+      "Backup version 4 with support for older version 2 and 3 backups."
+    ],
+    "improved": [
+      "Replaced 69 primary symbolic placeholders with 48 subject-specific and 21 related artwork references; retain network fallbacks.",
+      "38 encounter-based rarity corrections with unchanged tier sizes, base probabilities and adaptive completion progression.",
+      "Corrected two NPC categories and revised requirements for 55 regional themes while preserving existing earned rewards.",
+      "Indexed reward calculations, deferred off-screen layered artwork and collapsed collection panels, and reduced unnecessary music/theme refreshes.",
+      "Improved detail links, focus indicators and narrow-screen layout."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.13.0",
+    "date": "2026-12-01",
+    "title": "The Great Balancing Update",
+    "added": [
+      "30 unique rarity collection milestones at 10%, 25%, 50%, 75% and 90%.",
+      "Progressive adaptive rarity boosts up to 10× for unfinished pools.",
+      "Automatic legacy rarity reward migration and compatible save backups."
+    ],
+    "improved": [
+      "Balanced all 1,082 cards into 370 Common, 250 Uncommon, 210 Rare, 155 Epic, 84 Legendary and 13 Mythic cards.",
+      "Rebalanced base drop probabilities and updated rarity collection requirements, achievements and probability displays.",
+      "Previously earned rarity themes and completion achievements remain available; historical pulls and pack scores retain their original rarities."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.12.6",
+    "date": "2026-12-01",
+    "title": "Saved Card Description Fix",
+    "added": [],
+    "improved": [
+      "Previously opened Normal and Endless packs now display up-to-date card descriptions and source attribution without altering saved pulls or collection progress."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.12.5",
+    "date": "2026-12-01",
+    "title": "Card Description & Catalogue Update",
+    "added": [
+      "Expanded descriptions across card categories in Hollow Knight and Silksong.",
+      "Source credits for descriptions adapted from the Hollow Knight Wiki."
+    ],
+    "improved": [
+      "Reuse existing Guide API descriptions, including descriptions recovered from merged source records.",
+      "The production build checks that the entire staged card catalogue has descriptions before publishing."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.12.4",
+    "date": "2026-12-01",
+    "title": "Restore Reliable Collection Loading",
+    "added": [],
+    "improved": [
+      "Serve the validated card catalogue, regional requirements and soundtrack metadata from the game website itself, eliminating cross-origin JSON requests.",
+      "Restore the established 1.12.1 data-loading and reward views; preserve the expanded catalogue and saved-card artwork improvements."
+    ],
+    "removed": [
+      "Removed the experimental shared catalogue loader and automatic retry layer."
+    ],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.12.3",
+    "date": "2026-12-01",
+    "title": "Catalogue Loading Recovery",
+    "added": [
+      "Retry catalogue action and more specific loading errors across collection and rewards."
+    ],
+    "improved": [
+      "Fresh catalogue requests bypass browser HTTP caches while retaining in-memory deduplication.",
+      "One automatic retry after catalogue loading fails, with refresh on reconnection."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.12.2",
+    "date": "2026-12-01",
+    "title": "Complete Card Catalogue & Artwork Reliability",
+    "added": [
+      "Shared catalogue state across packs, collection, rewards and themes; support for the expanded Gacha API."
+    ],
+    "improved": [
+      "Card artwork fallback chain in packs and card details, including older saved pulls.",
+      "Catalogue revision checks prevent incorrect completion rewards when API versions do not match."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.12.1",
+    "date": "2026-12-01",
+    "title": "Simplified Software Updates",
+    "added": [],
+    "improved": [
+      "Read-only update history preserves release notes, additions, improvements and removals.",
+      "Normal software updates retain the existing unfinished-pack and multi-window safety checks, with an optional backup shortcut."
+    ],
+    "removed": [
+      "Removed the experimental version-switching interface, archived build tooling and required backup confirmations."
+    ],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.12.0",
+    "date": "2026-12-01",
+    "title": "Accessibility, Performance & Version Switching",
+    "added": [
+      "Independent version switching and recovery screen for published compatibility archives.",
+      "Explicit backup acknowledgements and local recovery snapshots before manual updates and version changes."
+    ],
+    "improved": [
+      "Stable pack reveal handlers, asynchronous artwork decoding, deferred collapsed collection panels and stronger save guards.",
+      "Improved scalable card text, wrapping, focus indicators and small-screen controls."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.11.0",
+    "date": "2026-12-01",
+    "title": "Settings Experience",
+    "added": [
+      "Native-style settings menu and dedicated category screens, including About and Accessibility.",
+      "Independent decorative-motion and card-reveal preferences, live text-size example and notification permission/connection status.",
+      "Separate Normal and Endless save summaries with protected reset sections."
+    ],
+    "improved": [
+      "Existing deep links, update installation, save validation and accessibility preferences preserved.",
+      "Only the selected settings controls are mounted; notification status uses existing service state without extra requests."
+    ],
+    "removed": [
+      "Replaced the always-expanded Settings page."
+    ],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.10.0",
+    "date": "2026-12-01",
+    "title": "Achievements & Themes Experience",
+    "added": [
+      "Rewards dashboard with confirmed unlock totals, progress and closest rewards.",
+      "Interactive isolated theme previews with sample navigation, sample card reveals and actual unlock requirements.",
+      "Quick achievement category filters, direct theme preview and missing-card links, per-game requirement progress."
+    ],
+    "improved": [
+      "Equipped theme artwork and compact theme browsing, clearer remaining-card counts and status controls.",
+      "Reward displays distinguish unavailable catalogue requirements from confirmed unlocks."
+    ],
+    "removed": [
+      "Replaced the static-only theme preview navigation."
+    ],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.9.0",
+    "date": "2026-12-01",
+    "title": "Collection Experience & How to Play",
+    "added": [
+      "Beginner-friendly How to Play guide, accessible from Home and Settings.",
+      "Overall and per-game completion, grid/list browsing, recent collection ordering and interactive regional progress.",
+      "Card details show related regional collections and Normal Mode theme progress."
+    ],
+    "improved": [
+      "Expandable rarity, category and theme filters, removable active filters and clearer search results.",
+      "Collapsible collection statistics, preserved collection ring and 24-card pagination, larger card details artwork and sticky close control."
+    ],
+    "removed": [
+      "Replaced the always-expanded statistics and filter layout."
+    ],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.8.0",
+    "date": "2026-12-01",
+    "title": "Pack Opening & Reward Experience",
+    "added": [
+      "Dedicated theme unlock celebrations after completing a pack, including original theme artwork, rarity, unlock information and Equip Theme or Close.",
+      "Pack reveal progress bar, new/duplicate labels, best pull and current-pack reward summary."
+    ],
+    "improved": [
+      "Stage-aware pack controls, clearer card layout, collection gain and next-pack actions.",
+      "Short rarity-dependent visual effects with reduced-motion support; existing achievements and soundtrack alerts preserved."
+    ],
+    "removed": [
+      "Replaced redundant disabled pack actions with context-appropriate controls."
+    ],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.7.0",
+    "date": "2026-12-01",
+    "title": "Software Update Centre",
+    "added": [
+      "Version display, update dialog, release history and manual installation."
+    ],
+    "improved": [
+      "Activate a prepared update without reinstalling."
+    ],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.6.0",
+    "date": "2026-12-01T11:45:30Z",
+    "title": "Navigation & interface consistency",
+    "added": [
+      "Rewards hub, grouped pack pages, settings shortcuts."
+    ],
+    "improved": [
+      "Consistent headings, accessible navigation and safe-area layout."
+    ],
+    "removed": [
+      "Replaced separate Endless navigation tab with Rewards."
+    ],
+    "pr": 13,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.5.0",
+    "date": "2026-12-01T11:36:28Z",
+    "title": "Homepage refinement",
+    "added": [
+      "Two nearest achievements and themes, missing-card links."
+    ],
+    "improved": [
+      "Packs first, progress pips and clearer dashboard."
+    ],
+    "removed": [
+      "Replaced old achievements summary link."
+    ],
+    "pr": 12,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.4.4",
+    "date": "2026-12-01T11:26:56Z",
+    "title": "Music player refinements",
+    "added": [],
+    "improved": [
+      "Hide disabled music player; release soundtrack on exit and resume where supported."
+    ],
+    "removed": [],
+    "pr": 11,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.4.3",
+    "date": "2026-12-01T02:28:12Z",
+    "title": "Pack countdown fix",
+    "added": [],
+    "improved": [
+      "Fixed browser timer invocation that caused blank screens when opening packs."
+    ],
+    "removed": [],
+    "pr": 10,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.4.2",
+    "date": "2026-12-01T02:20:07Z",
+    "title": "Startup recovery",
+    "added": [],
+    "improved": [
+      "Restored eager route imports to improve startup reliability."
+    ],
+    "removed": [
+      "Removed lazy route loading."
+    ],
+    "pr": 9,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.4.1",
+    "date": "2026-12-01T02:17:22Z",
+    "title": "Audio & loading optimisation",
+    "added": [
+      "True music enable/disable preference."
+    ],
+    "improved": [
+      "Foreground-only music, idle effects suspension and lazy secondary routes."
+    ],
+    "removed": [],
+    "pr": 8,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.4.0",
+    "date": "2026-12-01T02:05:34Z",
+    "title": "Performance update",
+    "added": [],
+    "improved": [
+      "Deadline timers, isolated countdowns, shared requests, theme lookups and image decoding."
+    ],
+    "removed": [],
+    "pr": 7,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.3.1",
+    "date": "2026-12-01T01:21:05Z",
+    "title": "Notification hosting",
+    "added": [
+      "Railway deployment configuration and push server health endpoint."
+    ],
+    "improved": [],
+    "removed": [],
+    "pr": 6,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.3.0",
+    "date": "2026-12-01T01:08:18Z",
+    "title": "Notifications & feedback",
+    "added": [
+      "Pack regeneration/full inventory alerts, optional haptics and push server."
+    ],
+    "improved": [],
+    "removed": [],
+    "pr": 5,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.2.1",
+    "date": "2026-12-01T00:56:57Z",
+    "title": "Reward progress clarity",
+    "added": [],
+    "improved": [
+      "Closest-first theme sorting and explicit theme reward labels."
+    ],
+    "removed": [],
+    "pr": 4,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.2.0",
+    "date": "2026-12-01T00:45:54Z",
+    "title": "Installable web app",
+    "added": [
+      "Home Screen icons, manifest, install guidance and versioned offline shell."
+    ],
+    "improved": [
+      "Safe-area layout and update checking."
+    ],
+    "removed": [],
+    "pr": 3,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.1.0",
+    "date": "2026-12-01T00:35:15Z",
+    "title": "Artistic theme catalogue",
+    "added": [
+      "Theme rarity hierarchy and unique Eternal Mythic designs."
+    ],
+    "improved": [
+      "Theme rarity filtering and artistic designs."
+    ],
+    "removed": [],
+    "pr": 2,
+    "archivedBuild": false
+  },
+  {
+    "version": "1.0.0",
+    "date": null,
+    "title": "Original game",
+    "added": [
+      "Normal and Endless modes, collection, pack history, scores, achievements, music, themes and local backups."
+    ],
+    "improved": [],
+    "removed": [],
+    "pr": null,
+    "archivedBuild": false
+  }
+]

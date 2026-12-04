@@ -1,0 +1,14 @@
+// Original heraldry for the ultimate collection reward, not in-game sprites.
+const svg=(view,body)=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+view+'">'+body+'</svg>')+'")';
+const seal='<g fill="none" stroke-width="1.4"><circle cx="100" cy="100" r="68" stroke="#dfd1b8"/><circle cx="100" cy="100" r="61" stroke="#aab9cf"/><path d="M100 12L110 25 100 38 90 25ZM100 162L110 175 100 188 90 175Z" stroke="#fff0cc"/><path d="M100 42A58 58 0 0 0 100 158M100 31A69 69 0 0 0 100 169" stroke="#afd8ff"/><path d="M100 42A58 58 0 0 1 100 158M100 31A69 69 0 0 1 100 169" stroke="#ffd3a4"/><path d="M37 142Q19 111 28 82M163 142Q181 111 172 82M26 78L20 91 29 104M174 78L180 91 171 104" stroke="#e0c6a5"/><path d="M100 47L130 100 100 153 70 100Z" fill="#182238" fill-opacity=".82" stroke="#fff0cc"/><path d="M100 55V145M78 100H122" stroke="#afc6e5"/><ellipse cx="100" cy="100" rx="82" ry="32" transform="rotate(-32 100 100)" stroke="#ffd3a4"/><ellipse cx="100" cy="100" rx="82" ry="32" transform="rotate(32 100 100)" stroke="#afd8ff"/><path d="M41 78V58L52 45 63 58V78M45 78V61L52 54 59 61V78" stroke="#afd8ff"/><path d="M137 78V60Q137 48 148 42Q159 48 159 60V78M142 78V61Q142 55 148 51Q154 55 154 61V78" stroke="#ffd3a4"/><path d="M90 97L100 82 110 97 100 118Z" fill="#f9e8c6" stroke="#fff4d9"/><path d="M53 151Q72 169 91 169M147 151Q128 169 109 169" stroke="#e0c6a5"/></g>';
+const border='<g fill="none" stroke-width="1.3"><path d="M2 98V33Q2 2 33 2H98M7 85V35Q7 7 35 7H85M13 73V38Q13 13 38 13H73" stroke="#afd8ff"/><path d="M2 62L62 2M9 66L66 9M18 56L56 18" stroke="#e7c9a4"/><ellipse cx="31" cy="31" rx="17" ry="8" transform="rotate(35 31 31)" stroke="#afd8ff"/><ellipse cx="31" cy="31" rx="17" ry="8" transform="rotate(-35 31 31)" stroke="#ffd3a4"/><path d="M31 20L39 31 31 42 23 31Z" stroke="#fff0cc"/></g>';
+const inner='<g fill="none" stroke-width="1.2"><path d="M120 4A116 116 0 0 0 120 236" stroke="#afd8ff" stroke-dasharray="2 7"/><path d="M120 4A116 116 0 0 1 120 236" stroke="#ffd3a4" stroke-dasharray="2 7"/><path d="M120 1L124 7 120 13 116 7ZM120 227L124 233 120 239 116 233Z" fill="#fff0cc" stroke="#fff0cc"/></g>';
+export const kingdomsFinale=Object.freeze({
+ "--kingdoms-seal":svg("0 0 200 200",seal),
+ "--kingdoms-corner":svg("0 0 100 100",border),
+ "--kingdoms-corner-end":svg("0 0 100 100",'<g transform="translate(100 100) rotate(180)">'+border+'</g>'),
+ "--kingdoms-inner-orbit":svg("0 0 240 240",inner),
+ "--kingdoms-metal":"linear-gradient(110deg,#a6cde9 0%,#e0eaf1 22%,#b8a9aa 46%,#ffe2ae 75%,#c48c65 100%)",
+ "--kingdoms-ribbon":"linear-gradient(90deg,transparent,#a1d4ff 22%,#fff0cc 50%,#ffd3a4 78%,transparent)",
+ "--kingdoms-glass":"radial-gradient(ellipse at 0% 0%,#456b9a88,transparent 55%),radial-gradient(ellipse at 100% 100%,#a4665577,transparent 60%),linear-gradient(115deg,#253b56,#171b2d 48%,#432d3b)",
+});

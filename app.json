@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "HK Gacha",
-    "slug": "hk-gacha",
+    "slug": "hk-gacha-native",
     "version": "1.19.3",
     "scheme": "hkgacha",
     "orientation": "portrait",
